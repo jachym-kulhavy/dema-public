@@ -19,7 +19,7 @@ function Has-Python {
 function Install-Winget([string]$id) {
   # Named apart from winget.exe: a function called "Winget" finds itself in Has and calls itself forever.
   if (-not (Has winget.exe)) { return $false }
-  & winget.exe install --id $id -e --silent --accept-package-agreements --accept-source-agreements | Out-Host
+  & winget.exe install --id $id -e --source winget --silent --accept-package-agreements --accept-source-agreements | Out-Host
   return ($LASTEXITCODE -eq 0)
 }
 function Add-UserPath([string]$dir) {
@@ -78,7 +78,13 @@ if (-not (Has-Python)) {
     Save-Rec "python" @{ jak = "slozka"; slozka = $dir; path = @("$dir\Scripts", $dir) }
   }
   Refresh-Path
-} else { Say "2/4 Python uz mate." }
+} else {
+  Say "2/4 Python uz mate."
+  # SkillSpector (security scan of new tools) needs Python 3.12+; older Python still runs Marty itself.
+  if ((& python -c "import sys; print(sys.version_info[:2] >= (3, 12))" 2>$null) -ne "True") {
+    Write-Host "Upozorneni: mate starsi Python nez 3.12. Marty funguje, ale bezpecnostni kontrola novych nastroju (SkillSpector) ne. Nainstalujte Python 3.12 z python.org a spustte prikaz znovu." -ForegroundColor Yellow
+  }
+}
 
 if (-not (Has claude)) {
   Say "3/4 Instaluji Claude Code..."

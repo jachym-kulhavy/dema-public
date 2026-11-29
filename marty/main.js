@@ -96,7 +96,7 @@
     if (!b) return;
     const ok = b.dataset.approve === "ok";
     box.classList.toggle("is-ok", ok);
-    state.textContent = ok ? "Schváleno. Teprve teď by e-mail odešel. (Ukázka, nic se neposílá.)" : "Zamítnuto. Draft zůstane uložený, nic neodešlo.";
+    state.textContent = ok ? "Označeno jako hotový. Odešlete ho Vy, Marty e-maily neposílá. (Ukázka.)" : "Zamítnuto. Draft zůstane uložený.";
   });
 })();
 

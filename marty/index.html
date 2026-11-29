@@ -73,7 +73,7 @@
         <p class="eyebrow">01 · Práce</p>
         <h2 id="prace-h">Pracuje, i když Vy odpočíváte</h2>
         <p>Marty si naplánuje pracovní bloky podle Vašeho rozvrhu. Ve vyhrazených hodinách připravuje drafty, hledá informace a dotahuje rozdělanou práci.</p>
-        <p>Ráno Vás čeká krátký report: co je hotové, co čeká na Vaše rozhodnutí a co doporučuje dál.</p>
+        <p>V okně nastavení na záložce Dnes vidíte krátký souhrn: co je hotové, co čeká na Vaše rozhodnutí a co doporučuje dál. Marty po spuštění běží na pozadí, okno je jen nastavení.</p>
       </div>
       <div class="night" id="night">
         <svg class="dial" viewBox="0 0 400 400" aria-hidden="true">
@@ -87,13 +87,13 @@
           <g id="dial-hand"><line x1="200" y1="200" x2="200" y2="52" class="dial__hand"/><circle cx="200" cy="200" r="4" class="dial__pin"/></g>
           <text x="200" y="250" class="dial__time" id="dial-time">22:00</text>
         </svg>
-        <div class="report" role="group" aria-label="Ukázka ranního reportu">
-          <div class="report__bar"><span class="who"><span class="avatar" data-orb="composing" aria-hidden="true"></span>Ranní report</span><span class="report__time">7:00</span></div>
+        <div class="report" role="group" aria-label="Ukázka souhrnu práce">
+          <div class="report__bar"><span class="who"><span class="avatar" data-orb="composing" aria-hidden="true"></span>Souhrn práce</span><span class="report__time">Dnes</span></div>
           <ol class="report__list" id="report">
             <li><span class="tag tag--ok">Hotovo</span>Tři drafty e-mailů pro nové poptávky</li>
             <li><span class="tag tag--ok">Hotovo</span>Rešerše dodavatelů obalů, srovnání cen</li>
             <li><span class="tag tag--ok">Hotovo</span>Titulky k videu na YouTube</li>
-            <li><span class="tag tag--wait">Čeká na Vás</span>Odeslat drafty? Stačí napsat ano</li>
+            <li><span class="tag tag--wait">Čeká na Vás</span>Drafty jsou připravené, odešlete je Vy</li>
             <li><span class="tag">Doporučuji</span>Dokončit úvodní stránku e-shopu</li>
           </ol>
         </div>
@@ -136,7 +136,7 @@
       <h2 id="bez-h" class="statement">Bez Vašeho ano <em>nic neodejde.</em></h2>
       <div class="safe">
         <ul class="safe__list">
-          <li><strong>Žádný e-mail</strong> neodešle sám. Připraví draft a počká.</li>
+          <li><strong>Žádný e-mail</strong> neodešle sám. Připraví jen návrh, odešlete ho Vy.</li>
           <li><strong>Nic nezaplatí</strong>, nezaloží účet ani předplatné.</li>
           <li><strong>Nic nezveřejní</strong> na webu ani na sítích bez Vás.</li>
           <li>Výchozí nastavení je <strong>to nejbezpečnější</strong>. Povolit víc jde, ale jen po jasném varování.</li>
@@ -148,10 +148,10 @@
             <p class="approve__subj">Nabídka nového webu s online objednávkou</p>
             <p class="approve__text">Dobrý den, prošel jsem Vaši nabídku a mám nápad, jak by Vám mohly chodit objednávky dortů přímo z webu…</p>
             <div class="approve__actions">
-              <button type="button" class="btn btn--sm" data-approve="ok">Schválit a odeslat</button>
+              <button type="button" class="btn btn--sm" data-approve="ok">Označit jako hotový</button>
               <button type="button" class="btn btn--ghost btn--sm" data-approve="no">Zamítnout</button>
             </div>
-            <p class="approve__state" aria-live="polite" id="approve-state">Zatím nic neodešlo.</p>
+            <p class="approve__state" aria-live="polite" id="approve-state">Nic se neodesílá, je to jen ukázka.</p>
           </div>
         </div>
       </div>
@@ -205,7 +205,7 @@
       <ol class="steps">
         <li><span class="steps__n">I</span><h3>Najde</h3><p>Vyhledá podniky a lidi, kterým Vaše služba dává smysl, a zjistí o nich to podstatné.</p></li>
         <li><span class="steps__n">II</span><h3>Napíše</h3><p>Ke každému připraví osobní draft. Žádné hromadné šablony, každý e-mail míří na konkrétní problém.</p></li>
-        <li><span class="steps__n">III</span><h3>Počká na Vás</h3><p>Odešle až po Vašem schválení a pohlídá odpovědi i vhodný čas na připomenutí.</p></li>
+        <li><span class="steps__n">III</span><h3>Počká na Vás</h3><p>Draft jen připraví, odešlete ho Vy. Marty e-maily neposílá a odpovědi nesleduje.</p></li>
       </ol>
     </div>
   </section>
@@ -307,7 +307,7 @@
         </details>
         <details>
           <summary>Posílá e-maily sám?</summary>
-          <p>Ne. Připraví drafty a odešle je až po Vašem ano. Tohle se nedá vypnout omylem: povolit víc jde jen vědomě, po jasném varování.</p>
+          <p>Ne. Připraví jen drafty, odešlete je Vy sami. Tohle se nedá vypnout omylem: povolit víc jde jen vědomě, po jasném varování.</p>
         </details>
         <details>
           <summary>Kolik stojí Claude?</summary>
@@ -315,7 +315,7 @@
         </details>
         <details>
           <summary>Můžu kdykoli zrušit?</summary>
-          <p>Ano. Předplatné zrušíte kdykoli a odinstalace odstraní jen to, co Marty přidal. Vaše soubory s pamětí si můžete nechat.</p>
+          <p>Ano. Předplatné zrušíte kdykoli a odinstalace odstraní jen to, co Marty přidal. Paměť si můžete nechat: při odinstalaci zaškrtněte „Nechat si paměť“ a přesune se do Dokumentů.</p>
         </details>
         <details>
           <summary>Funguje i na Macu?</summary>
