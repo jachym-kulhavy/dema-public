@@ -11,7 +11,7 @@ const format = (h) => `${Math.floor(h) % 24}:${h % 1 ? '30' : '00'}`;
 
 function describe(h) {
   const cafe = h >= (day === 'week' ? 8 : 10) && h < 22;
-  const club = day === 'week' && h >= 18;
+  const club = day === 'week' && h >= 18 && h < 24.5;
   if (cafe && club) return 'Otevřená je kavárna i Club Absenter.';
   if (cafe) return 'Kavárna má otevřeno.';
   if (club) return 'Kavárna už má zavřeno, Club Absenter jede do 0:30.';
