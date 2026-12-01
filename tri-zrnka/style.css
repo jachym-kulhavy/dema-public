@@ -39,32 +39,42 @@ p { max-width: 52ch; }
 .beans canvas { display: block; }
 h2 { text-wrap: balance; }
 
-.scene { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: center; min-height: 100vh; padding-block: 64px; }
-.scene figure img { width: 100%; height: min(82vh, 760px); object-fit: cover; object-position: 50% 40%; }
-.flip figure { order: 2; }
-.scene.flip { grid-template-columns: 5fr 7fr; min-height: 0; padding-block: 96px; }
-.flip figure img { height: auto; aspect-ratio: 9 / 7; object-position: 50% 50%; }
-.text p { color: var(--muted); }
-.list { list-style: none; margin-top: 32px; font: italic 400 clamp(24px, 2.6vw, 34px)/1.35 Fraunces, Georgia, serif; }
-.list li { border-bottom: 1px solid rgba(241, 230, 216, .16); padding-block: 8px; }
+/* One warm grade for all stock photos so they read as one place */
+.menu img, .room img { filter: sepia(.22) saturate(.92) contrast(1.05); }
+
+/* Menu spread: tall drink photo on the left, drinks on top, food heading, then food list beside the cake photo */
+.menu { display: grid; grid-template-columns: 5fr 4fr 4fr; grid-template-areas: "fd dr dr" "fd fh fh" "fd fl ff"; column-gap: clamp(32px, 5vw, 80px); padding-block: 112px; }
+.m-food { display: contents; }
+.f-drink { grid-area: fd; }
+.m-drink { grid-area: dr; margin-bottom: 72px; }
+.m-food h2 { grid-area: fh; margin-bottom: 0; }
+.m-food .list { grid-area: fl; align-self: start; }
+.f-food { grid-area: ff; margin-top: 20px; }
+.f-drink img { width: 100%; height: 100%; min-height: 620px; object-fit: cover; object-position: 50% 40%; }
+.f-food img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 40% 50%; }
+.menu h2 { margin-bottom: 12px; }
+.menu p { color: var(--muted); font-size: 20px; max-width: 34ch; }
+.list { list-style: none; margin-top: 20px; font: italic 400 clamp(30px, 3.2vw, 44px)/1.2 Fraunces, Georgia, serif; }
+.list li { border-bottom: 1px solid rgba(241, 230, 216, .16); padding-block: 10px; }
 
 .room { position: relative; height: 100vh; min-height: 560px; }
 .room img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
-.room::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 13, 10, .94) 8%, transparent 60%); }
-.room-text { position: absolute; z-index: 1; left: max(var(--edge), calc((100% - 1280px) / 2 + var(--edge))); right: var(--edge); bottom: 64px; }
-.room-text h2 { max-width: 14ch; }
+.room::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 13, 10, .96) 14%, transparent 66%); }
+.room-text { position: absolute; z-index: 1; left: max(var(--edge), calc((100% - 1280px) / 2 + var(--edge))); right: var(--edge); bottom: 88px; }
+.room-text h2 { max-width: 14ch; text-shadow: 0 2px 24px rgba(20, 13, 10, .7); }
+.room-text p { font-size: 20px; text-shadow: 0 1px 12px rgba(20, 13, 10, .8); }
 
-.visit-band { background: #f1e6d8; color: #140d0a; }
-.visit-band a:focus-visible { outline-color: #8a4a1f; }
-.visit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: start; padding-block: 112px; }
-.visit .btn { background: #140d0a; color: #f1e6d8; }
-.visit p { margin-bottom: 24px; }
-.addr { font-size: 22px; }
+/* Contact sits on its own slightly lighter panel with a copper rule */
+.visit-band { background: #1d130e; border-top: 1px solid rgba(224, 154, 95, .45); }
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: start; padding-block: 104px 112px; }
+.visit p { margin-bottom: 24px; color: var(--muted); }
+.phone { display: block; margin: 8px 0 28px; font: 600 clamp(44px, 5.5vw, 80px)/1 Fraunces, Georgia, serif; color: var(--accent); text-decoration: none; font-variant-numeric: lining-nums; }
+.visit .addr { font-size: 22px; color: var(--text); }
 .hours { width: 100%; border-collapse: collapse; }
 .hours caption { text-align: left; font-size: 28px; margin-bottom: 16px; }
-.hours th, .hours td { padding: 12px 0; border-bottom: 1px solid rgba(20, 13, 10, .16); text-align: left; font-weight: 400; }
-.hours td { text-align: right; font-variant-numeric: tabular-nums; }
-.hours tr.today > * { color: #8a4a1f; font-weight: 600; }
+.hours th, .hours td { padding: 12px 0; border-bottom: 1px solid rgba(241, 230, 216, .16); text-align: left; font-weight: 400; }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.hours tr.today > * { color: var(--accent); font-weight: 600; }
 
 footer { padding-block: 32px 48px; font-size: 16px; color: var(--muted); }
 .bar { display: none; }
@@ -87,10 +97,14 @@ footer { padding-block: 32px 48px; font-size: 16px; color: var(--muted); }
   .beans { order: -1; height: 300px; }
   .hero .btn { display: none; }
   .lead { margin: 20px 0 0; font-size: 18px; }
-  .scene, .scene.flip, .visit { grid-template-columns: 1fr; min-height: 0; padding-block: 56px; }
-  .flip figure { order: 0; }
-  .scene figure img { height: 62vh; }
-  .scene.flip figure img { height: auto; aspect-ratio: 1; }
+  .visit { grid-template-columns: 1fr; padding-block: 56px; }
+  .menu { grid-template-columns: 1fr; grid-template-areas: "fd" "dr" "ff" "fh" "fl"; padding-block: 56px; }
+  .f-drink { margin-bottom: 32px; }
+  .m-drink { margin-bottom: 48px; }
+  .f-drink img { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .f-food { margin: 0 0 32px; }
+  .f-food img { aspect-ratio: 4 / 3; }
+  .visit { row-gap: 56px; }
   .room { height: 85vh; }
   .room-text { bottom: 32px; }
   .bar { display: block; position: fixed; z-index: 3; inset: auto 0 0; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); line-height: 60px; text-align: center; background: var(--accent); color: var(--ground); font-weight: 600; text-decoration: none; }
