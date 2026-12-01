@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Café Mezzanine · Údolní 15, Brno</title>
+<meta name="description" content="Kavárna na Údolní 15 v Brně. Od rána káva, večer program a Club Absenter.">
+<meta property="og:title" content="Café Mezzanine · Údolní 15">
+<meta property="og:description" content="Od rána káva, večer program.">
+<meta property="og:image" content="https://jachym-kulhavy.github.io/dema-public/mezzanine/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23201a17'/><path d='M6 24V8l10 10L26 8v16' fill='none' stroke='%23e8763a' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">Mezzanine</a>
+  <nav aria-label="Hlavní">
+    <a href="#kava">Káva</a>
+    <a href="#misto">Místo</a>
+    <a href="#vecer">Večer</a>
+    <a href="#kde">Kde a kdy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h">
+    <img class="hero-photo" src="img/a.jpg" width="1600" height="2000" alt="Stůl a proutěné křeslo u okna pod závěsnými lampami">
+    <div class="shade" aria-hidden="true"></div>
+    <!-- Same viewBox and crop as the photo, so the lights stay on the lamps at every width. -->
+    <svg class="glow" viewBox="0 0 1600 2000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="lamp">
+          <stop offset="0" stop-color="#ffd08a"/>
+          <stop offset=".3" stop-color="#ff9a3c" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g fill="url(#lamp)">
+        <circle cx="270" cy="60" r="420"/>
+        <circle cx="345" cy="630" r="200"/>
+        <circle cx="508" cy="650" r="210"/>
+        <circle cx="747" cy="545" r="250"/>
+        <circle cx="1108" cy="500" r="290"/>
+      </g>
+    </svg>
+    <div class="wrap hero-body">
+      <h1 id="h">Café<br>Mezzanine</h1>
+      <p class="lead">Údolní 15 v Brně. Od rána na kávu, večer na program.</p>
+      <p class="actions">
+        <a class="btn" href="tel:+420602727759">Zavolat</a>
+        <a class="btn ghost" href="https://mapy.cz/zakladni?q=Caf%C3%A9%20Mezzanine%20%C3%9Adoln%C3%AD%2015%20Brno">Ukázat cestu</a>
+      </p>
+      <div class="clock">
+        <label for="hour">Posuňte si hodinu</label>
+        <output id="time" for="hour">8:00</output>
+        <div class="days" role="group" aria-label="Den v týdnu">
+          <button type="button" data-day="week" aria-pressed="true">Po–pá</button>
+          <button type="button" data-day="weekend" aria-pressed="false">So–ne</button>
+        </div>
+        <input id="hour" type="range" min="8" max="24.5" step="0.5" value="10">
+        <p id="state" aria-live="polite">Kavárna má otevřeno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kava" class="split wrap">
+    <div class="text reveal">
+      <h2>Káva z Bologni</h2>
+      <p>Do šálku jde italská Filicori Zecchini, značka z Bologni od roku 1919. Každý druh zrna se u ní praží zvlášť, při vlastní teplotě.</p>
+      <p>K tomu zákusky a cider.</p>
+    </div>
+    <img class="reveal" src="img/b.jpg" width="1600" height="1067" loading="lazy" alt="Ruka s kelímkem pod kávovarem">
+  </section>
+
+  <section id="misto" class="place">
+    <img src="img/h.jpg" width="1200" height="1800" loading="lazy" alt="Žena a muž si povídají u stolku pod lampou">
+    <div class="text reveal">
+      <h2>Sedněte si, jak dlouho chcete</h2>
+      <p>Nekuřácká studentská kavárna, kam se dá přijít se skripty, s dítětem i se psem.</p>
+      <ul>
+        <li>Bezbariérový vstup</li>
+        <li>Zahrádka</li>
+        <li>Dětský koutek</li>
+        <li>Psi vítáni</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="vecer" class="night">
+    <img class="night-photo" src="img/k.jpg" width="1200" height="1800" loading="lazy" alt="Kytarista hraje při večerním koncertě pod lampionem">
+    <div class="text reveal">
+      <h2>Večer se to tu mění</h2>
+      <p class="big">Koncerty, jazz, pubkvízy, filmy, cestovatelské večery a výstavy na stěnách.</p>
+      <p>Club Absenter: pondělí až pátek 18:00–0:30.</p>
+    </div>
+  </section>
+
+  <section id="kde" class="split wrap">
+    <div class="text reveal">
+      <h2>Kde a kdy</h2>
+      <p class="addr">Údolní 15<br>602 00 Brno</p>
+      <dl>
+        <div><dt>Pondělí až pátek</dt><dd>8:00–22:00</dd></div>
+        <div><dt>Sobota a neděle</dt><dd>10:00–22:00</dd></div>
+        <div><dt>Club Absenter, po–pá</dt><dd>18:00–0:30</dd></div>
+      </dl>
+      <p><a href="tel:+420602727759">+420 602 727 759</a><br><a href="mailto:cafe@cafe-mezzanine.cz">cafe@cafe-mezzanine.cz</a></p>
+    </div>
+    <img class="reveal" src="img/d.jpg" width="1600" height="2400" loading="lazy" alt="Vysoké stolky u okna se zelení">
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Ukázka návrhu webu, ne oficiální stránka podniku. Údaje z veřejných zdrojů k 1. 12. 2026. Ilustrační fotky: Pexels.</p>
+</footer>
+
+<nav class="bar" aria-label="Rychlé akce">
+  <a href="tel:+420602727759">Zavolat</a>
+  <a href="https://mapy.cz/zakladni?q=Caf%C3%A9%20Mezzanine%20%C3%9Adoln%C3%AD%2015%20Brno">Ukázat cestu</a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
