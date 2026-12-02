@@ -56,6 +56,12 @@ section{display:none}section.act{display:block;animation:in .35s var(--ease)}
 .seg button{background:var(--s2);border:1px solid var(--ln);border-radius:99px;padding:7px 14px;cursor:pointer;transition:border-color .2s,background .2s;color:var(--tx)}
 .seg button:hover{border-color:var(--ln2)}
 .seg button[aria-pressed=true]{border-color:var(--gold);background:rgba(201,165,107,.16);color:var(--gold2)}
+.hgrid{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;margin-top:12px;user-select:none;touch-action:none}
+.hgrid i{font-style:normal;font-size:10px;color:var(--mu);text-align:center;align-self:center}
+.hgrid b{height:22px;border-radius:3px;cursor:pointer;border:1px solid var(--ln)}
+.hgrid b.N,.hleg .N::before{background:rgba(201,165,107,.75)}.hgrid b.S,.hleg .S::before{background:rgba(159,184,154,.45)}.hgrid b.V,.hleg .V::before{background:var(--s2)}
+.hleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin-top:10px}
+.hleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ln)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .cards button{text-align:left;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--tx)}
 .cards button small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
@@ -336,6 +342,16 @@ details summary{cursor:pointer;color:var(--mu);font-size:13.5px;padding:6px 0}
     <div class="note">Během bloku jede počítač zhruba na polovinu výkonu. Když dojde limit, bloky se samy na 5 hodin pozastaví.</div>
     <div class="foot"><button class="b" id="b_save" disabled>Uložit</button><button class="b g" id="b_cancel" hidden>Zrušit změny</button><span class="msg" id="b_msg"></span></div>
   </div>
+  <div class="card"><h3>Týdenní rozvrh</h3>
+    <div class="sub">Kdy má Marty makat naplno, kdy šetřit limit pro tebe (třeba ve škole nebo v práci, když píšeš z mobilu) a kdy nedělat nic. Vyber barvu a klikni nebo táhni přes hodiny.</div>
+    <div class="seg" id="h_stetec" style="margin-top:12px"></div>
+    <div class="hgrid" id="h_grid"></div>
+    <div class="hleg"><span class="N">Naplno: běžné bloky</span><span class="S">Šetrně: levný model a málo bloků</span><span class="V">Volno: žádné bloky</span></div>
+    <div class="lbl">Kolik limitu ti v šetrných hodinách nechat <small>Marty pak jede na levnějším modelu a bloky prokládá pauzou.</small></div>
+    <div class="seg" id="h_rezerva"></div>
+    <div class="opts" style="margin-top:10px"><button class="b g" id="h_vzor">Vzor: ráno volno, škola/práce šetrně</button><button class="b g" id="h_vse">Celý týden naplno</button></div>
+    <div class="foot"><button class="b" id="h_save" disabled>Uložit</button><button class="b g" id="h_cancel" hidden>Zrušit změny</button><span class="msg" id="h_msg"></span></div>
+  </div>
   <div class="card"><h3>Teď</h3>
     <div class="row"><div class="t">Pozastavit práci na pozadí<small id="b_stav"></small></div><label class="sw"><input type="checkbox" id="pauza"><span></span></label></div>
     <div id="b_nesoulad"></div>
@@ -396,10 +412,10 @@ details summary{cursor:pointer;color:var(--mu);font-size:13.5px;padding:6px 0}
   <div class="pagehead"><h2>Zprávy pro mě</h2><p>Marty ti může poslat zprávu na telefon: výsledky, připomínky, ranní přehled. Zprávy chodí jen tobě, na tajné téma, které vidíš jen tady.</p></div>
   <div class="card" id="zp_card"><h3>Zprávy pro mě</h3>
     <div id="zp_push"></div>
-    <div class="row"><div class="t">E-mail sám sobě<small>zatím není</small></div></div>
+    <div class="row"><div class="t">E-mail sám sobě<small id="zp_email">zatím není</small></div></div>
     <div id="zp_dalsi" hidden>
-      <div class="lbl">Ranní přehled na telefon</div>
-      <div class="line"><input type="text" id="zp_ranni" maxlength="5" placeholder="HH:MM, prázdné = vypnuto" style="max-width:220px"><button class="b" id="zp_ranni_b">Uložit</button></div>
+      <div class="row"><div class="t">Ranní přehled<small id="zp_ranni_stav">Každý den ti pošle, co je hotové, co čeká na tebe a připomínky na dnešek.</small></div><label class="sw"><input type="checkbox" id="zp_ranni_zap"><span></span></label></div>
+      <div class="line"><span class="sub">Čas</span><input type="time" id="zp_ranni" style="max-width:140px"><button class="b g" id="zp_ranni_ukazka">Poslat ukázku teď</button></div>
       <div class="lbl">Naplánované připomínky</div>
       <div id="zp_list"></div>
       <div class="sub">Přidáš je i v chatu: „připomeň mi v 21:45 …“.</div>
@@ -769,6 +785,33 @@ form("bloky", () => {
 })
 $("pauza").onchange = async e => { const want = e.target.checked; const r = await act("/api/pauza", {zapnuto: want}); if (!r.ok) e.target.checked = !want }
 
+// ---------- Týdenní rozvrh (M75): 7 × 24 hours, N naplno / S šetrně / V volno ----------
+const HDNY = [["po", "Po"], ["ut", "Út"], ["st", "St"], ["ct", "Čt"], ["pa", "Pá"], ["so", "So"], ["ne", "Ne"]]
+// Template: no heavy block in the 5 h before the morning (the window resets by then), work/school hours saving
+const HVZOR = (() => { const o = {}, den = (...useky) => useky.map(([n, m]) => m.repeat(n)).join("")
+  for (const [k] of HDNY) o[k] = k === "so" || k === "ne" ? den([5, "N"], [3, "V"], [14, "S"], [2, "N"]) : den([3, "N"], [3, "V"], [10, "S"], [8, "N"])
+  return o })()
+let hStetec = "S", hTah = false
+addEventListener("pointerup", () => { hTah = false })
+form("hodiny", () => {
+  const c = S.bloky.cfg, h = c.hodiny || {}
+  return {h: Object.fromEntries(HDNY.map(([k]) => [k, typeof h[k] === "string" && h[k].length === 24 ? h[k] : "N".repeat(24)])), rezerva: [25, 50, 75].includes(c.rezerva) ? c.rezerva : 50}
+}, function draw(d, changed) {
+  const paint = (k, i) => { if (d.h[k][i] === hStetec) return; d.h[k] = d.h[k].slice(0, i) + hStetec + d.h[k].slice(i + 1); changed(); grid() }
+  const grid = () => {
+    $("h_grid").innerHTML = "<i></i>" + Array.from({length: 24}, (_, i) => `<i>${i % 3 ? "" : i}</i>`).join("") +
+      HDNY.map(([k, n]) => `<i>${n}</i>` + [...d.h[k]].map((m, i) => `<b class="${m}" data-k="${k}" data-i="${i}" title="${n} ${i}:00–${i + 1}:00"></b>`).join("")).join("")
+  }
+  const g = $("h_grid")
+  g.onpointerdown = e => { const t = e.target.closest("b"); if (!t) return; hTah = true; g.releasePointerCapture?.(e.pointerId); paint(t.dataset.k, +t.dataset.i) }
+  g.onpointerover = e => { const t = e.target.closest("b"); if (hTah && t) paint(t.dataset.k, +t.dataset.i) }
+  const stetec = () => seg($("h_stetec"), [["N", "Naplno"], ["S", "Šetrně"], ["V", "Volno"]], hStetec, v => { hStetec = v; stetec() })
+  const rez = () => seg($("h_rezerva"), [[25, "Málo (blok každou hodinu)"], [50, "Půlku (nejvýš 1 blok za 2 h)"], [75, "Hodně (nejvýš 1 blok za 3 h)"]], d.rezerva, v => { d.rezerva = v; changed(); rez() })
+  $("h_vzor").onclick = () => { d.h = clone(HVZOR); changed(); grid() }
+  $("h_vse").onclick = () => { for (const [k] of HDNY) d.h[k] = "N".repeat(24); changed(); grid() }
+  stetec(); rez(); grid()
+}, d => act("/api/hodiny", {hodiny: d.h, rezerva: d.rezerva}))
+
 // ---------- Spotřeba (M50) ----------
 const SPOT = [["uspora", "Úsporně", "co nejmenší spotřeba, ale dobrý výsledek"], ["vyvazene", "Vyváženě", "doporučeno"],
   ["naplno", "Naplno", "nejlepší model a víc kontrol, limit mizí rychle"], ["sam", "Kontroluju si sám", "méně sebekontroly, levnější"]]
@@ -1069,8 +1112,11 @@ async function renderZpravy() {
     ? `<div class="row"><div class="t">Push na telefon<small>1) Nainstaluj zdarma aplikaci <b>ntfy</b> (Android, iPhone). 2) V ní klepni na + a zadej toto téma, server nech ntfy.sh. Nebo na telefonu otevři odkaz.</small><code id="zp_tema">${esc(pu.tema)}</code> <a href="${esc(pu.odkaz)}" target="_blank" rel="noopener">odkaz pro telefon</a></div></div>
        <div class="line"><button class="b" id="zp_test">Poslat zkoušku</button><button class="b g" id="zp_nove">Nové téma</button><button class="b g" id="zp_vyp">Vypnout</button></div>`
     : '<div class="row"><div class="t">Push na telefon<small>Zdarma, bez účtu. Vytvořím tajné téma a ty se k němu přihlásíš v aplikaci ntfy.</small></div></div><div class="line"><button class="b" id="zp_zap">Zapnout push</button></div>'
-  $("zp_dalsi").hidden = !pu.zapnuto
-  if (document.activeElement !== $("zp_ranni")) $("zp_ranni").value = ZP.ranni || ""
+  $("zp_email").textContent = ZP.email && ZP.email.text || "zatím není"
+  $("zp_dalsi").hidden = !(pu.zapnuto || ZP.email && ZP.email.zapnuto)  // e-mail alone is enough for the morning message
+  if (document.activeElement !== $("zp_ranni")) $("zp_ranni").value = ZP.ranni || ZP.ranni_cas || "07:00"
+  $("zp_ranni_zap").checked = !!ZP.ranni
+  $("zp_ranni_stav").textContent = ZP.ranni ? "Chodí každý den v " + ZP.ranni + ": co je hotové, co čeká na tebe a připomínky na dnešek." : "Vypnuto. Zapni a vyber čas."
   $("zp_list").innerHTML = ZP.pripomenuti.length ? ZP.pripomenuti.map(r => `<div class="row" data-id="${esc(r.id)}"><div class="t">${esc(r.text)}<small>${esc(r.kdy.replace("T", " "))}</small></div><button class="ib x" data-smaz="1" title="Smazat">✕</button></div>`).join("") : '<div class="empty">Žádné naplánované připomínky.</div>'
   const on = (id, f) => { if ($(id)) $(id).onclick = f }
   on("zp_zap", () => act("/api/zpravy/push", {}).then(renderZpravy))
@@ -1103,7 +1149,10 @@ $("zv_ted").onclick = async () => {
   }
   b.disabled = false; b.textContent = "Aktualizovat teď"
 }
-$("zp_ranni_b").onclick = () => act("/api/zpravy/ranni", {cas: val("zp_ranni").trim()}).then(renderZpravy)
+const ranniUloz = () => act("/api/zpravy/ranni", {zapnuto: $("zp_ranni_zap").checked, cas: val("zp_ranni").trim() || "07:00"}).then(renderZpravy)
+$("zp_ranni_zap").onchange = ranniUloz
+$("zp_ranni").onchange = () => { if ($("zp_ranni_zap").checked) ranniUloz() }
+$("zp_ranni_ukazka").onclick = () => act("/api/zpravy/ranni_ukazka", {})
 const BUSY = new Set()   // modules being switched (a refresh must not offer the switch again meanwhile)
 const NAZVY = {zaklad: "Základ", mod: "Vzhled a povaha", scout: "Průzkum nástrojů", kritici: "Kritický tým", osloveni: "Hledání klientů", bloky: "Práce na pozadí", weby: "Weby", obsah: "Videa a sítě", trading: "Investice"}
 async function load() { if (pryc) return; S = await call("/api/stav"); render() }
@@ -1230,8 +1279,9 @@ async function mockZpravy(path, b) {   // demo only: nothing is sent anywhere
   if (a === "push") { if (b.zapnout === false) delete z.tema; else if (b.obnovit || !z.tema) z.tema = "marty-ukazka" + Math.random().toString(36).slice(2, 12); save(); return {ok: true, zprava: "Hotovo (ukázka)."} }
   if (a === "test") return z.tema ? {ok: true, zprava: "Tohle je ukázka, nic se neodeslalo."} : {ok: false, zprava: "Push není zapnutý."}
   if (a === "smazat") { z.pripomenuti = z.pripomenuti.filter(r => r.id !== b.id); save(); return {ok: true, zprava: "Připomínka smazána."} }
-  if (a === "ranni") { z.ranni = b.cas || ""; save(); return {ok: true, zprava: b.cas ? "Ranní zpráva chodí každý den v " + b.cas + " (ukázka)." : "Ranní zpráva vypnutá."} }
-  return {ok: true, push: {zapnuto: !!z.tema, tema: z.tema || "", odkaz: z.tema ? "https://ntfy.sh/" + z.tema : ""}, email: {zapnuto: false}, pripomenuti: z.pripomenuti, ranni: z.ranni || ""}
+  if (a === "ranni") { z.ranni = b.zapnuto === false ? "" : b.cas || ""; if (b.cas) z.ranni_cas = b.cas; save(); return {ok: true, zprava: z.ranni ? "Ranní zpráva chodí každý den v " + z.ranni + " (ukázka)." : "Ranní zpráva vypnutá."} }
+  if (a === "ranni_ukazka") return {ok: true, zprava: "Ranní přehled odešel (ukázka)."}
+  return {ok: true, push: {zapnuto: !!z.tema, tema: z.tema || "", odkaz: z.tema ? "https://ntfy.sh/" + z.tema : ""}, email: {zapnuto: false}, pripomenuti: z.pripomenuti, ranni: z.ranni || "", ranni_cas: z.ranni_cas || "07:00"}
 }
 async function mockApi(path, b) {
   await new Promise(r => setTimeout(r, /onboarding|modul/.test(path) ? 1400 : path.includes("bloky") ? 700 : 250))
@@ -1258,6 +1308,10 @@ async function mockApi(path, b) {
     s.bloky.cfg.spotreba = b.spotreba || "vyvazene"; s.vlastni = Object.fromEntries(Object.entries(b.vlastni || {}).filter(([, v]) => String(v).trim()))
     if (b.zaloha.typ) { s.nastaveni.zaloha = {...s.nastaveni.zaloha, typ: b.zaloha.typ, cil: b.zaloha.cil}; s.zaloha_stav = {ok: true, cas: new Date().toLocaleString("cs-CZ"), zprava: "Zkopírováno (ukázka)"} }
     return ok("Hotovo.", {chyby: []})
+  }
+  if (path === "/api/hodiny") {
+    if (b.hodiny && Object.values(b.hodiny).every(v => /^N{24}$/.test(v))) delete s.bloky.cfg.hodiny; else s.bloky.cfg.hodiny = b.hodiny
+    s.bloky.cfg.rezerva = b.rezerva; return ok("Uloženo.")
   }
   if (path === "/api/bloky") {
     const e = checkRozvrh(b); if (e) return fail(e)
