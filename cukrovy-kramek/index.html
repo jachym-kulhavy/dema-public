@@ -37,7 +37,7 @@
     <div class="hero-text">
       <p class="hero-name">Cukrový krámek</p>
       <h1>Dorty&nbsp;a&nbsp;makronky na objednávku v&nbsp;Brně</h1>
-      <p class="lead">Cukrárna s&nbsp;kávou a&nbsp;zahrádkou v&nbsp;Brně, Pastrnkova 681/1.</p>
+      <p class="lead">Cukrárna s&nbsp;kávou a&nbsp;zahrádkou na&nbsp;Pastrnkově&nbsp;681/1.<br><span class="nowrap">Otevřeno po–pá 10–17:30,</span> <span class="nowrap">so 12–17.</span></p>
       <div class="actions">
         <a class="btn" href="tel:+420604214057">Zavolat a&nbsp;objednat</a>
         <a class="btn btn-line" href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Napsat na Facebooku</a>
@@ -54,9 +54,20 @@
         <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Pastrnkova+681%2F1%2C+615+00+Brno" target="_blank" rel="noopener">Ukázat na mapě</a>
       </div>
       <div>
-        <p>Aktuální otevírací dobu najdete na Facebooku nebo zavolejte.</p>
-        <a class="link" href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Dorty a&nbsp;makronky Brno na Facebooku</a>
-        <a class="link" href="tel:+420604214057">+420&nbsp;604&nbsp;214&nbsp;057</a>
+        <table class="hours">
+          <caption>Otevírací doba</caption>
+          <tr data-days="Mon Tue Wed Thu Fri"><th scope="row">Pondělí až pátek</th><td>10:00–17:30</td></tr>
+          <tr data-days="Sat"><th scope="row">Sobota</th><td>12:00–17:00</td></tr>
+          <tr data-days="Sun"><th scope="row">Neděle</th><td>zavřeno</td></tr>
+        </table>
+        <p class="small">O&nbsp;svátcích se doba může lišit.</p>
+        <div class="contacts">
+          <a class="link" href="tel:+420604214057">+420&nbsp;604&nbsp;214&nbsp;057</a>
+          <p>
+            <a class="link" href="https://www.instagram.com/cukrovykramekbrno/" target="_blank" rel="noopener">Instagram</a>
+            <a class="link" href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </div>
       </div>
       <ul class="facts">
         <li>Platba kartou</li>
@@ -121,7 +132,7 @@
 <footer class="wrap">
   <p class="logo">Cukrový krámek</p>
   <p>Pastrnkova 681/1, 615 00 Brno</p>
-  <p><a href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Facebook</a></p>
+  <p><a href="https://www.instagram.com/cukrovykramekbrno/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Facebook</a></p>
   <p class="small">Ukázkový návrh webu, fotografie ilustrační. Fotografie z&nbsp;<a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
 </footer>
 
@@ -130,6 +141,9 @@
   <a class="btn btn-line" href="https://www.facebook.com/DortyBrno/" target="_blank" rel="noopener">Facebook</a>
 </div>
 <script>/* mobile bar stays hidden while the hero buttons are on screen */
-const bar=document.querySelector('.bar');new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting)).observe(document.querySelector('.hero .actions'));</script>
+const bar=document.querySelector('.bar');new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting)).observe(document.querySelector('.hero .actions'));
+/* highlight today's opening hours, by the day in Brno */
+const day=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Europe/Prague'}).format(new Date());
+for(const row of document.querySelectorAll('.hours tr'))if(row.dataset.days.includes(day)){row.classList.add('today');row.querySelector('th').insertAdjacentHTML('beforeend',' <span>dnes</span>')}</script>
 </body>
 </html>

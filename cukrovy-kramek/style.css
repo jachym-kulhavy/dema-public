@@ -43,12 +43,22 @@ h3{font-size:1.05rem}
 }
 .hero-name{font-family:var(--script);color:var(--rasp);font-size:clamp(2.7rem,12.5vw,6.2rem);line-height:1.1;margin-bottom:8px}
 .lead{margin-top:12px;color:var(--muted);max-width:32em}
+.nowrap{white-space:nowrap}
 
 .visit,.offer,.split,.order{padding-block:clamp(56px,8vw,104px)}
 .visit-cols{display:grid;gap:28px;border-top:2px solid var(--ink);padding-top:24px}
 address{font:normal 1.6rem/1.35 var(--serif)}
 .link{display:flex;align-items:center;min-height:44px;width:fit-content;color:var(--rasp);font-weight:700;text-underline-offset:4px}
 .facts li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.hours{width:calc(100% + 16px);max-width:436px;margin:0 -8px 8px;border-collapse:collapse}
+.contacts{margin-top:16px}
+.contacts p{display:flex;flex-wrap:wrap;column-gap:24px}
+.hours caption{text-align:left;font:400 1.2rem/1.35 var(--serif);padding:0 8px 8px}
+.hours th,.hours td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hours td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours .today{background:var(--white)}
+.hours .today th,.hours .today td{font-weight:700}
+.hours span{color:var(--rasp);font-size:.8rem;margin-left:4px}
 
 .offer{padding-top:0}
 .offer-text{max-width:36em;margin:-8px 0 28px;color:var(--muted)}
