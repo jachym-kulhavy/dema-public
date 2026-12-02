@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cukrové nebe · cukrárna a kavárna, Orlí 16, Brno</title>
+<meta name="description" content="Rodinná cukrárna a kavárna s vlastní výrobnou v historickém centru Brna. Zákusky, dorty na objednávku a zahrádka ve dvoře. Orlí 491/16.">
+<meta property="og:title" content="Cukrové nebe · cukrárna na Orlí 16, Brno">
+<meta property="og:description" content="Zákusky z vlastní výrobny, dorty na objednávku a zahrádka s olivovníky.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#1d1b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231d1b1a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-style='italic' fill='%23f7f4ef'%3E%3Ctspan fill='%23e3a2b1'%3EC%3C/tspan%3E%3Ctspan fill='%23a9c7d8'%3EN%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#vitrina">Přeskočit na obsah</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="Cukrové nebe, na začátek">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor"/><text x="20" y="26" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17"><tspan fill="#e3a2b1">C</tspan><tspan fill="#a9c7d8">N</tspan></text></svg>
+      <span>Cukrové <em>nebe</em></span>
+    </a>
+    <nav aria-label="Hlavní">
+      <a href="#vitrina">Vitrína</a>
+      <a href="#dorty">Dorty</a>
+      <a href="#zahradka">Zahrádka</a>
+      <a href="#kava">Káva</a>
+      <a href="#navsteva">Návštěva</a>
+    </nav>
+    <a class="btn btn--small" href="tel:+420777997617">777 997 617</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__photo">
+      <img src="img/hero.jpg" alt="Moučkový cukr se sype na zákusek se šlehačkou" width="1600" height="2400" fetchpriority="high">
+    </div>
+    <canvas class="hero__sugar" aria-hidden="true"></canvas>
+    <div class="hero__in">
+      <p class="hero__where" data-enter>Orlí 16 · historické centrum Brna</p>
+      <h1 id="hero-title" data-enter>Cukrové <em>nebe</em></h1>
+      <p class="hero__lead" data-enter>Cukrárna a kavárna s vlastní výrobnou. Zákusky a dorty děláme ručně podle receptů starých přes sto let.</p>
+      <p class="hero__now" data-enter><span class="dot" aria-hidden="true"></span><span id="now">Po–Pá 9–20 · So 10–19 · Ne 10–18</span></p>
+      <div class="hero__cta" data-enter>
+        <a class="btn" href="tel:+420777997617">Zavolat 777 997 617</a>
+        <a class="btn btn--ghost" href="#vitrina">Projít vitrínu</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="tiles" aria-hidden="true"></div>
+
+  <section id="vitrina" class="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <div class="case__head">
+        <p class="kicker">Vitrína</p>
+        <h2 id="case-title">Zákusky z naší výrobny</h2>
+        <p class="lead">Vyberte zákusek a přečtěte si, z čeho je.</p>
+      </div>
+
+      <div class="case__stage">
+        <div class="case__photo">
+          <img class="is-on" src="img/vetrnik.jpg" alt="Kroužek z odpalovaného těsta s krémem na růžovém talíři" width="1100" height="1250" loading="lazy" data-for="0">
+          <img src="img/tartaletka.jpg" alt="Tartaletka s jahodou a borůvkami" width="1100" height="731" loading="lazy" data-for="1">
+          <img src="img/cheesecake-limeta.jpg" alt="Kousek cheesecaku s borůvkami" width="1100" height="1306" loading="lazy" data-for="2">
+          <img src="img/cheesecake-pistacie.jpg" alt="Cheesecake s ovocem a drcenými pistáciemi" width="1100" height="733" loading="lazy" data-for="3">
+        </div>
+        <div class="case__text" aria-live="polite">
+          <p class="case__no" id="case-no">01 / 04</p>
+          <h3 id="case-name">Větrník</h3>
+          <p class="case__desc" id="case-desc">Karamelový, se žloutkovým krémem a čerstvou šlehačkou.</p>
+          <p class="case__wolt">Zákusky vozí i <a href="https://wolt.com/cs/cze/brno/restaurant/cukrove-nebe" rel="noopener">Wolt</a>.</p>
+        </div>
+      </div>
+
+      <ul class="shelf" aria-label="Zákusky ve vitríně">
+        <li><button type="button" class="pick" aria-pressed="true" data-i="0" data-name="Větrník" data-desc="Karamelový, se žloutkovým krémem a čerstvou šlehačkou.">
+          <img src="img/vetrnik.jpg" alt="" width="1100" height="1250" loading="lazy"><span>Větrník</span></button></li>
+        <li><button type="button" class="pick" aria-pressed="false" data-i="1" data-name="Mandlová tartaletka" data-desc="S mascarpone, citronovou majonézou a čerstvým ovocem. Vyberete si jahodu, borůvku, malinu, nebo mix.">
+          <img src="img/tartaletka.jpg" alt="" width="1100" height="731" loading="lazy"><span>Mandlová tartaletka</span></button></li>
+        <li><button type="button" class="pick" aria-pressed="false" data-i="2" data-name="Cheesecake s limetou" data-desc="Cheesecake s bílou čokoládou a limetou, zdobený čerstvým ovocem.">
+          <img src="img/cheesecake-limeta.jpg" alt="" width="1100" height="1306" loading="lazy"><span>Cheesecake s limetou</span></button></li>
+        <li><button type="button" class="pick" aria-pressed="false" data-i="3" data-name="Cheesecake s pistácií" data-desc="Cheesecake s bílou čokoládou a pistácií, zdobený čerstvým ovocem.">
+          <img src="img/cheesecake-pistacie.jpg" alt="" width="1100" height="733" loading="lazy"><span>Cheesecake s pistácií</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dorty" class="cakes" aria-labelledby="cakes-title">
+    <div class="wrap cakes__grid">
+      <div class="cakes__media">
+        <figure class="cakes__big reveal">
+          <img src="img/dort-svatebni.jpg" alt="Patrový dort s fíky, ovocem a zelenými lístky" width="1600" height="2397" loading="lazy">
+        </figure>
+        <figure class="cakes__small reveal">
+          <img src="img/cheesecake-cely.jpg" alt="Celý cheesecake ozdobený jahodami, borůvkami a ostružinami" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
+      <div class="cakes__text">
+        <p class="kicker">Svatby a oslavy</p>
+        <h2 id="cakes-title">Dorty <em>na objednávku</em></h2>
+        <p class="lead">Svatební a slavnostní dorty děláme jen na objednávku. Zavolejte nebo napište a domluvíme se, jaký má být.</p>
+        <dl class="cakes__list">
+          <div><dt>Celý cheesecake</dt><dd>s limetou, nebo s pistácií</dd></div>
+          <div><dt>Svatební dort</dt><dd>na objednávku, podle domluvy</dd></div>
+          <div><dt>Dort na oslavu</dt><dd>na objednávku, podle domluvy</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn" href="tel:+420777997617">Objednat dort telefonem</a>
+          <a class="btn btn--line" href="mailto:cukrovenebe@gmail.com">Napsat e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zahradka" class="garden" aria-labelledby="garden-title">
+    <figure class="garden__photo">
+      <img src="img/zahradka.jpg" alt="Olivovníky v květináčích na kamenném dvorku" width="1200" height="1800" loading="lazy">
+    </figure>
+    <div class="garden__text">
+      <p class="kicker">Zahrádka ve dvoře</p>
+      <h2 id="garden-title">Olivovníky a levandule <em>uprostřed Brna</em></h2>
+      <p class="lead">Ve dvoře domu U Kamenné panny bývala konírna. Dnes je tu zahrádka s olivovníky a levandulí. V červenci 2026 se zvětšila a sedne si do ní přes dvacet lidí.</p>
+      <ul class="facts">
+        <li><strong>20+</strong> míst venku</li>
+        <li><strong>Pes</strong> může s vámi</li>
+        <li><strong>Wi-Fi</strong> a platba kartou</li>
+      </ul>
+      <p class="garden__move">Znáte nás z kláštera sv. Voršily? Jsme o dva domy dál, na Orlí 16.</p>
+    </div>
+  </section>
+
+  <section id="kava" class="coffee" aria-labelledby="coffee-title">
+    <div class="wrap coffee__grid">
+      <div class="coffee__text">
+        <p class="kicker">Káva a nápoje</p>
+        <h2 id="coffee-title">Co si dát k zákusku</h2>
+        <p class="lead">Mléko dostanete klasické i rostlinné. V recenzích hosté nejvíc chválí tyhle tři:</p>
+        <ol class="drinks">
+          <li>Rakytníková limonáda</li>
+          <li>Horký rakytník</li>
+          <li>Frappuccino</li>
+        </ol>
+      </div>
+      <figure class="coffee__photo reveal">
+        <img src="img/espresso.jpg" alt="Espresso v bílém šálku na podšálku" width="1100" height="1650" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="navsteva" class="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="kicker">Návštěva</p>
+      <h2 id="visit-title" class="visit__big">Orlí <em>16</em></h2>
+      <div class="visit__grid">
+        <div>
+          <p class="visit__addr">Orlí 491/16, 602 00 Brno<br>dům U Kamenné panny</p>
+          <a class="phone" href="tel:+420777997617">777 997 617</a>
+          <div class="row">
+            <a class="btn" href="tel:+420777997617">Zavolat</a>
+            <a class="btn btn--line" href="https://mapy.com/cs/zakladni?q=Cukrov%C3%A9%20nebe%2C%20Orl%C3%AD%20491%2F16%2C%20Brno" rel="noopener">Navigovat</a>
+          </div>
+          <p class="visit__links">
+            <a href="mailto:cukrovenebe@gmail.com">cukrovenebe@gmail.com</a>
+            <a href="https://www.facebook.com/cukrovenebe" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/cukrove_nebe/" rel="noopener">Instagram</a>
+            <a href="https://wolt.com/cs/cze/brno/restaurant/cukrove-nebe" rel="noopener">Wolt</a>
+          </p>
+        </div>
+        <div class="hours">
+          <h3>Otevírací doba</h3>
+          <dl>
+            <div data-days="1,2,3,4,5"><dt>Pondělí – pátek</dt><dd>9:00 – 20:00</dd></div>
+            <div data-days="6"><dt>Sobota</dt><dd>10:00 – 19:00</dd></div>
+            <div data-days="0"><dt>Neděle</dt><dd>10:00 – 18:00</dd></div>
+          </dl>
+          <p class="hours__sub">Rozvoz přes Wolt má vlastní časy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Ukázka návrhu webu, ne oficiální stránka podniku. Údaje z veřejných zdrojů k 2. 12. 2026.</p>
+    <p>Fotky jsou zatím ilustrační, Unsplash: Alfonso Betancourt, Christian Agbede, Josephina Kolpachnikof, A Studios, Irina Pertsova, Melissa Walker Horn, Brad Weaver, Aysegul Aytören, Nathan Dumlao.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Rychlé akce">
+  <a href="tel:+420777997617">Zavolat</a>
+  <a href="#vitrina">Vitrína</a>
+  <a href="https://mapy.com/cs/zakladni?q=Cukrov%C3%A9%20nebe%2C%20Orl%C3%AD%20491%2F16%2C%20Brno" rel="noopener">Mapa</a>
+</nav>
+
+<script src="script.js" defer></script>
+</body>
+</html>
