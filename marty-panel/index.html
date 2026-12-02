@@ -814,7 +814,7 @@ form("hodiny", () => {
 
 // ---------- Spotřeba (M50) ----------
 const SPOT = [["uspora", "Úsporně", "co nejmenší spotřeba, ale dobrý výsledek"], ["vyvazene", "Vyváženě", "doporučeno"],
-  ["naplno", "Naplno", "nejlepší model a víc kontrol, limit mizí rychle"], ["sam", "Kontroluju si sám", "méně sebekontroly, levnější"]]
+  ["naplno", "Naplno", "Opus plánuje a kontroluje, Sonnet pracuje; nejvíc kontrol"], ["sam", "Kontroluju si sám", "méně sebekontroly, levnější"]]
 const USD = {uspora: 0.1, vyvazene: 0.15, naplno: 0.4, sam: 0.08}   // one block: test blocks on sonnet cost 0.09-0.18 USD (27. 11.)
 function odhad(k, cfg) {
   const r = rozvrhZeStavu(cfg), n0 = pocetBloku(r), cap = cfg.strop_vlastni ? Number(cfg.max_denne) : 0
