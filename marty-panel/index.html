@@ -436,6 +436,10 @@ details summary{cursor:pointer;color:var(--mu);font-size:13.5px;padding:6px 0}
 
 <section data-tab="Pojistky" data-ic="⛨">
   <div class="pagehead"><h2>Pojistky</h2><p>Brání tomu, aby Marty bez tebe něco odeslal, zveřejnil, obchodoval nebo přepsal. Vypnutí chce potvrzení a důrazně ho nedoporučujeme. <a href="https://jachym-kulhavy.github.io/dema-public/marty-video/email.mp4" target="_blank" rel="noopener">Video: e-mail a Gmail</a>.</p></div>
+  <div class="card" id="navrhy_card"><h3>Čeká na schválení</h3>
+    <div class="sub">Co Marty sám udělat nesmí (třeba odemknout soubor nebo změnit nastavení Windows), připraví jako návrh. Přečti si popis i celý příkaz; po „Schválit“ ho okno spustí na tomhle počítači.</div>
+    <div id="navrhy"></div>
+  </div>
   <div class="card">
     <div class="note ok">„Povolit slovem v chatu“: když Martyho pojistka zastaví, napíšeš mu (i z mobilu) třeba <b>povoluju e-mail</b> nebo jen <b>jo</b> a na 30 minut to v tom chatu smí. Peníze (obchody, platby) jdou povolit jen tady v okně.</div>
     <div class="foot" style="margin:0 0 6px"><button class="b" id="p_preset">Jen peníze přes okno, ostatní slovem</button></div>
@@ -963,6 +967,23 @@ function render() {
     const rw = row(esc(o.nazev), pozn, el); rw.classList.add("poj"); p.append(rw)
   }
   $("p_preset").onclick = () => act("/api/pojistky-predvolba", {predvolba: "penize-okno"})
+  // proposals to approve (M79)
+  const nv = S.navrhy || [], nb = $("navrhy")
+  if (nv.length) $("t_pojistky").textContent = (off ? $("t_pojistky").textContent + " · " : "") + `${nv.length} čeká na schválení`
+  nb.innerHTML = nv.length ? "" : '<div class="empty">Nic nečeká. Když Marty bude potřebovat něco, co smíš jen ty, objeví se to tady.</div>'
+  for (const n of nv) {
+    const el = document.createElement("div"); el.className = "navrh"
+    el.innerHTML = `<b>${esc(n.id)}</b><p style="white-space:pre-wrap;margin:6px 0">${esc(n.popis)}</p>`
+      + (n.chyba ? `<div class="note da" style="white-space:pre-wrap">Minule skončil chybou: ${esc(n.chyba)}</div>` : "")
+      + `<details${nv.length === 1 ? " open" : ""}><summary>Příkaz, který se spustí</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px">${esc(n.prikaz)}</pre></details>`
+      + (n.dlouhy ? '<div class="note da">Příkaz je moc dlouhý na kontrolu, schválit nejde.</div>' : "")
+      + '<div class="foot" style="margin:8px 0 0"><button class="b g" data-a="zamitnout">Zamítnout</button><button class="b" data-a="schvalit">Schválit a spustit</button></div>'
+    const [no, yes] = el.querySelectorAll("button")
+    yes.disabled = n.dlouhy
+    yes.onclick = async () => { if (await confirmDlg("Spustit návrh?", `„${n.id}“ se teď spustí na tomhle počítači s tvými právy.`)) act("/api/navrh", {id: n.id, akce: "schvalit", hash: n.hash}, 660000, "Spouštím návrh…") }
+    no.onclick = () => { const duvod = prompt("Proč ne? (Marty si to přečte)", ""); if (duvod !== null) act("/api/navrh", {id: n.id, akce: "zamitnout", duvod}) }
+    nb.append(el)
+  }
   cardsPick($("p_perm"), PERM, S.bloky.cfg.permission_mode || "acceptEdits", async v => {
     if (v === (S.bloky.cfg.permission_mode || "acceptEdits")) return
     let potvrzeni = ""
@@ -1244,6 +1265,7 @@ function demoState() {
   return s || {nastaveno: false, uzivatel: "", jmeno: "Marty", slozka: "C:\\Users\\ty\\Marty", rc: true, rc_chyba: "",
     nastaveni: {rc_zapnuto: true, rc_viditelne: true, zavrit_s_panelem: false, zaloha: {typ: "", cil: "", kazdych_h: 6, projekty: true, repa: false}},
     chovani: {ton: "kamaradsky", emoji: false, delka: "kratce", rozhodovani: "mix", chyby: "primo", smi_sam: SMI.slice(0, 3), jmeno: ""},
+    navrhy: [{id: "2026-12-03_odemknout-historii", popis: "Soubor s historií odeslaných e-mailů je jen pro čtení, takže odesílač nemůže zapsat, co poslal. Příkaz ho odemkne. Když to neschválíš, zbylé e-maily neodejdou.", prikaz: "attrib -r \"$PWD\\outreach\\odeslano.jsonl\"\nif ($LASTEXITCODE) { exit 1 }", dlouhy: false, chyba: "", hash: "demo"}],
     pojistky: {email: ["Odesílání e-mailů z kódu"], video: ["Zveřejňování videí a cookies prohlížeče"], obchody: ["Skutečné obchody u brokera nebo na burze"],
       platby: ["Platby, nákupy a předplatné přes API nebo konektory"], github: ["Veřejné repozitáře, mazání a změna viditelnosti na GitHubu"],
       force_push: ["Force-push (přepsání historie v gitu)"], admin: ["Spuštění s právy správce (UAC, runas, sudo)"]},
@@ -1369,6 +1391,7 @@ async function mockApi(path, b) {
   if (path === "/api/zaloha") { if (!s.nastaveni.zaloha.typ) return fail("Záloha je vypnutá."); s.zaloha_stav = {ok: true, cas: new Date().toLocaleString("cs-CZ"), zprava: "Zkopírováno (ukázka)"}; return ok("Zkopírováno (ukázka)") }
   if (path === "/api/jmeno") { const n = (b.jmeno || "").trim().slice(0, 30); if (!n) return fail("Napiš jméno."); s.jmeno = n; return ok(`Jmenuju se ${n}.`) }
   if (path === "/api/volba") { s.volby[b.klic].zapnuto = !!b.zapnuto; return ok("Uloženo, platí od dalšího chatu.") }
+  if (path === "/api/navrh") { s.navrhy = (s.navrhy || []).filter(n => n.id !== b.id); return ok(b.akce === "schvalit" ? "Schváleno a hotovo (ukázka, nic se nespustilo)." : "Zamítnuto (ukázka).") }
   if (path === "/api/pojistka") {
     const r = b.rezim || (b.zapnuto ? "vzdy" : "vypnuto")
     if (r === "slovo" && D_PENIZE.has(b.klic)) return fail("Peníze slovem v chatu povolit nejde, jen tady v okně.")
