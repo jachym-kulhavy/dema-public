@@ -121,6 +121,7 @@ footer { background: var(--bark-2); padding: 56px 0 64px; }
 
 @media (max-width: 800px) {
   .top nav { display: none; }
+  .top { background: linear-gradient(rgb(20 13 8 / .85), transparent); }
   h1 { line-height: 1; }
   .hero-stick::after { background: linear-gradient(transparent 8%, rgb(24 16 10 / .55) 32%, rgb(24 16 10 / .82) 60%, rgb(24 16 10 / .96)); }
   .trio, .split, .split-rev, .facts, .visit-grid { grid-template-columns: 1fr; }
