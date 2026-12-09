@@ -1,5 +1,5 @@
 # Marty: one-paste installer for Windows. In PowerShell:
-#   irm https://jachym-kulhavy.github.io/dema-public/marty/install.ps1 | iex
+#   irm https://marty-ai-agent.github.io/install.ps1 | iex
 # Installs what is missing (Git, Python 3.12, Claude Code) without admin rights,
 # then downloads Marty and starts its setup. Skips anything already installed. Changes nothing else.
 $ErrorActionPreference = "Stop"
