@@ -216,7 +216,8 @@ em { font-style: italic; color: var(--gold-2); }
 .close { overflow: hidden; text-align: center; }
 .close__in { position: relative; display: flex; flex-direction: column; align-items: center; }
 .close .statement { margin-inline: auto; }
-.close p:not(.eyebrow) { color: var(--muted); max-width: 30rem; margin-bottom: 2rem; }
+.close p:not(.eyebrow) { color: var(--muted); max-width: 30rem; margin-inline: auto; margin-bottom: 2rem; }
+#survey[hidden] { display: none; }
 
 /* Footer */
 .foot { border-top: 1px solid var(--line); padding: 40px 0 48px; }
