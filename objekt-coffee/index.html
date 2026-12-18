@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://jachym-kulhavy.github.io/dema-public/objekt-coffee/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#241a13">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241a13'/%3E%3Cpath d='M6 5h4v22H6zM14 5h4v22h-4zM22 5h4v22h-4z' fill='%23c6935f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241a13'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23c6935f' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,8 +35,7 @@
         <source media="(max-width: 800px)" srcset="img/interier-900.webp">
         <img class="hero-photo" src="img/interier.webp" alt="Kavárna s dřevěným stolem a spoustou pokojových rostlin" width="2000" height="1125" fetchpriority="high">
       </picture>
-      <div class="slats" aria-hidden="true"></div>
-      <div class="hero-text">
+            <div class="hero-text">
         <h1><span>Objekt</span> <span>coffee</span></h1>
         <p class="lead">Kavárna v Bystrci, na Kamechách. Výběrová káva a o víkendu brunch.</p>
         <p class="status" data-status>Otevřeno denně 9–20</p>
@@ -75,24 +74,26 @@
 
   <section class="offer" id="nabidka" aria-labelledby="h-nabidka">
     <div class="wrap">
-      <h2 id="h-nabidka">Na baru a ve vitríně</h2>
-      <div class="trio">
-        <article>
+      <h2 id="h-nabidka">Jeden den v Objektu</h2>
+      <p class="offer-lead">Otevřeno denně 9–20. Tohle se u nás dá dát během dne.</p>
+      <ol class="day">
+        <li data-from="9" data-to="12">
+          <span class="hour">09</span>
+          <div><h3>Výběrová káva</h3><p>Espresso a mléčné nápoje. Kdo nechce kávu, dá si limonádu.</p></div>
           <figure><img src="img/kava.webp" alt="Šálek kávy s kresbou z mléka na dřevěném stole" width="1100" height="1596" loading="lazy"></figure>
-          <h3>Výběrová káva</h3>
-          <p>Espresso a mléčné nápoje. Kdo nechce kávu, dá si limonádu.</p>
-        </article>
-        <article>
+        </li>
+        <li data-from="12" data-to="16">
+          <span class="hour">12</span>
+          <div><h3>Dezerty z vitríny</h3><p>Cheesecaky a další zákusky. O víkendu do 13:00 brunch.</p></div>
           <figure><img src="img/dort.webp" alt="Řez cheesecaku na bílém talíři" width="1400" height="933" loading="lazy"></figure>
-          <h3>Dezerty</h3>
-          <p>Cheesecaky a další zákusky z vitríny.</p>
-        </article>
-        <article>
+        </li>
+        <li data-from="16" data-to="20">
+          <span class="hour">16</span>
+          <div><h3>Řemeslné pivo</h3><p>Na posezení po práci. K tomu si dáte i něco malého k jídlu.</p></div>
           <figure><img src="img/pivo.webp" alt="Orosená sklenice piva na dřevěném stole" width="1000" height="1500" loading="lazy"></figure>
-          <h3>Řemeslné pivo</h3>
-          <p>Na posezení po práci. K tomu si dáte i něco malého k jídlu.</p>
-        </article>
-      </div>
+        </li>
+      </ol>
+      <p class="note-price">Ceny doplníme podle jejich aktuálního lístku, v kavárně se na ně zeptejte.</p>
     </div>
   </section>
 

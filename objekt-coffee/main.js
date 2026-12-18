@@ -1,60 +1,24 @@
-// Slats: open a little on load, further while scrolling, and extra around the pointer.
+// Hero: photo drifts back and darkens while scrolling (one CSS variable, no layout work).
 (() => {
   const hero = document.querySelector(".hero");
-  const wall = document.querySelector(".slats");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const phone = matchMedia("(max-width: 800px)");
-  let slats = [];
-  let pointer = null;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let frame = 0;
-  let start = 0;
-
-  function build() {
-    const count = phone.matches ? 7 : 14;
-    wall.replaceChildren(...Array.from({ length: count }, () => document.createElement("i")));
-    slats = [...wall.children];
-  }
-
-  function draw(now) {
+  function draw() {
     frame = 0;
-    if (!start) start = now;
-    const intro = Math.min(1, (now - start) / 1600);
     const travel = hero.offsetHeight - innerHeight;
-    const scrolled = travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 0;
-    slats.forEach((slat, i) => {
-      const x = (i + 0.5) / slats.length;
-      // The intro runs from the middle outwards, so each slat starts a bit later than its neighbour.
-      const own = Math.min(1, Math.max(0, intro * 1.6 - Math.abs(x - 0.5) * 1.2));
-      const eased = 1 - Math.pow(1 - own, 3);
-      // Wider gaps in the middle leave a clear window into the room.
-      const spread = Math.abs(x - 0.5) * 2;
-      const near = pointer === null ? 0 : Math.max(0, 1 - Math.abs(x - pointer) * 5);
-      const angle = Math.min(88, 8 + eased * (76 - 30 * spread) + scrolled * (8 + 18 * spread) + near * 26);
-      // The middle slats fade away as the wall finishes opening.
-      slat.style.opacity = (1 - scrolled * (1 - spread) * 0.9).toFixed(2);
-      // Mirror the two halves so the wall opens from the middle.
-      slat.style.setProperty("--a", (x < 0.5 ? angle : -angle).toFixed(1) + "deg");
-    });
-    if (intro < 1) schedule();
+    const p = travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 0;
+    hero.style.setProperty("--p", p.toFixed(3));
   }
+  addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(draw); }, { passive: true });
+  draw();
+})();
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(draw);
-  }
-
-  build();
-  if (!still) {
-    phone.addEventListener("change", () => { build(); schedule(); });
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      pointer = e.clientX / innerWidth;
-      schedule();
-    });
-    hero.addEventListener("pointerleave", () => { pointer = null; schedule(); });
-    schedule();
-  }
+// Mark the part of the day that is on right now (Brno time).
+(() => {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Prague", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+  document.querySelectorAll(".day li").forEach((li) => {
+    li.toggleAttribute("data-now", hour >= Number(li.dataset.from) && hour < Number(li.dataset.to));
+  });
 })();
 
 // Opening state in Brno time, from the published hours (daily 9-20).
